@@ -1,0 +1,42 @@
+services:
+  # Redis сервис для кеширования
+  redis:
+    image: redis:7-alpine
+    container_name: project-redis-dev
+    ports:
+      - '${REDIS_PORT:-6379}:6379'
+    volumes:
+      - redis_data:/data
+    restart: unless-stopped
+    networks:
+      - app-network
+
+  # Backend сервис (Node.js API) в режиме разработки
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: project-backend-dev
+    ports:
+      - '${BACKEND_PORT:-3000}:3000'
+    environment:
+      - NODE_ENV=development
+      - REDIS_URL=${REDIS_URL:-redis://redis:6379}
+    depends_on:
+      - redis
+    restart: unless-stopped
+    networks:
+      - app-network
+    volumes:
+      # Монтируем код для hot reload
+      - ./backend:/app
+      - /app/node_modules
+    command: npm run start
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  redis_data:
+    driver: local

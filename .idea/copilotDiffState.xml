@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/frontend/src/types/utils/common-utils.type.ts">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/frontend/src/types/utils/common-utils.type.ts" />
+              <option name="originalContent" value="export type ErrorTranslations = {&#10;  readonly [key: string]: string;&#10;};&#10;&#10;export interface TranslationMessage {&#10;  original: string;&#10;  translated: string;&#10;}&#10;" />
+              <option name="updatedContent" value="export type ErrorTranslations = {&#10;  readonly [key: string]: string;&#10;};&#10;&#10;export type ErrorMessages = {&#10;  readonly 'Validation error': string;&#10;  readonly 'User with given email already exist': string;&#10;  readonly 'Invalid email or password': string;&#10;  readonly 'Internal Server Error': string;&#10;  readonly 'name is required': string;&#10;  readonly 'lastName is required': string;&#10;  readonly 'email is required': string;&#10;  readonly 'password is required': string;&#10;  readonly 'refreshToken is required': string;&#10;  readonly 'Logged Out Successfully': string;&#10;} &amp; { readonly [key: string]: string };&#10;&#10;export interface TranslationMessage {&#10;  original: string;&#10;  translated: string;&#10;}" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>
